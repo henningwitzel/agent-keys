@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keys</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f2;color:#292927;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1280px;margin:auto;padding:40px 24px}
+header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{font-size:24px;margin:0}
+.muted{color:#77756f}
+.attention{margin:24px 0 0;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 3px 14px #2c29200d;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.attention b{font-weight:600;margin-right:6px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 14px}
+.search{width:min(380px,100%);padding:10px 14px;border:0;border-radius:10px;box-shadow:0 1px 5px #0001;font:inherit}
+.seg{display:flex;background:#ebe9e4;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;color:#5f5d58;cursor:pointer}
+.seg button.on{background:#fff;color:#292927;box-shadow:0 1px 3px #0002}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}
+th{text-align:left;font-size:12px;font-weight:600;color:#77756f;padding:4px 12px;white-space:nowrap;user-select:none}
+th.sort{cursor:pointer}th.sort:hover{color:#292927}
+th .arrow{display:inline-block;width:10px;margin-left:3px}
+td{background:#fff;padding:11px 12px;vertical-align:middle}
+td:first-child{border-radius:10px 0 0 10px}td:last-child{border-radius:0 10px 10px 0}
+tr.red td{background:#fdf1ef}tr.amber td{background:#fff8e8}
+tr.red td:first-child{box-shadow:inset 3px 0 #d0574a}tr.amber td:first-child{box-shadow:inset 3px 0 #d9a23a}
+.name{cursor:pointer;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.pill,.chip{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;white-space:nowrap}
+.pill.red{background:#fbe2df;color:#842f27}.pill.amber{background:#ffeec8;color:#795710}.pill.green{background:#e5f3e8;color:#296039}.pill.none{background:#f2f1ee;color:#8a877f}
+.chip{background:#f2f1ee;color:#55524d;margin:1px 4px 1px 0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.where{min-width:220px}
+.note{display:block;color:#8a877f;font-size:12px;margin-top:3px}
+.empty{padding:40px;text-align:center;color:#8a877f}
+.help{margin-left:auto;border:0;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;box-shadow:0 1px 5px #0001;cursor:pointer;color:#292927}
+.help:hover{background:#fbfaf8}
+dialog{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:0 20px 60px #0003;color:#292927}
+dialog::backdrop{background:#2c292033}
+.dlg{padding:26px 28px}
+.dlg h2{font-size:17px;margin:0 0 6px}
+.dlg ol{padding-left:20px;margin:18px 0 0}.dlg li{margin:0 0 16px;line-height:1.5}
+.cmd{display:flex;align-items:center;gap:8px;background:#f2f1ee;border-radius:10px;padding:9px 10px 9px 14px;margin-top:7px}
+.cmd code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;flex:1;overflow-x:auto;white-space:nowrap}
+.copy,.close{border:0;border-radius:999px;font:inherit;font-size:12px;padding:5px 12px;cursor:pointer;background:#fff;color:#292927}
+.close{background:#292927;color:#fff;padding:8px 18px;font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+#k-name{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;border:0;border-radius:8px;padding:7px 10px;background:#f2f1ee;width:220px}
+@media(max-width:800px){main{padding:24px 12px}.where,.hide-sm{display:none}}
+</style></head><body><main>
+<header><h1>Keys</h1><span id="summary" class="muted"></span><button class="help" id="help">How to add a key</button></header>
+<dialog id="guide"><div class="dlg">
+  <h2>Add a key to the vault</h2>
+  <div class="muted">The value goes straight into your Keychain. It never appears on this page, in a log or in chat.</div>
+  <ol>
+    <li>Name of the key, as it appears in the table:<br><input id="k-name" value="EXAMPLE_API_KEY" spellcheck="false" aria-label="Key name"></li>
+    <li>Copy the key from the provider's dashboard (for example, your email or analytics provider). For an item marked “Move into vault”, open Keychain Access, find the item, and use Copy Password.</li>
+    <li>Paste this into Terminal. It stores what's on your clipboard, then clears the clipboard.
+      <div class="cmd"><code id="c-set"></code><button class="copy" data-for="c-set">Copy</button></div>
+      <span class="muted">Or leave out <code>--from-clipboard</code> to paste the key at a hidden prompt.</span></li>
+    <li>If the key is also used on Vercel (Where shows a project), send it there:
+      <div class="cmd"><code id="c-push"></code><button class="copy" data-for="c-push">Copy</button></div>
+      <span class="muted">Or tell your coding agent “push NAME”.</span></li>
+    <li>Reload this page. The row shows today's date and drops off “Needs attention”.</li>
+  </ol>
+  <div class="foot"><span class="muted">Agents fetch it with <code>keys get NAME</code>; every fetch is logged here.</span><button class="close" id="close">Done</button></div>
+</div></dialog>
+<div class="attention" id="attention"></div>
+<div class="toolbar">
+  <div class="seg" role="tablist"><button id="f-att" class="on">Needs attention</button><button id="f-all">All</button></div>
+  <input class="search" id="search" placeholder="Search name, app or project" aria-label="Search">
+</div>
+<table><thead><tr>
+  <th class="sort" data-k="attention">Needs<span class="arrow"></span></th>
+  <th class="sort" data-k="name">Name<span class="arrow"></span></th>
+  <th class="sort" data-k="app">App<span class="arrow"></span></th>
+  <th class="sort" data-k="status">Rotation<span class="arrow"></span></th>
+  <th class="sort num" data-k="uses">Uses<span class="arrow"></span></th>
+  <th class="sort hide-sm" data-k="last_use">Last used<span class="arrow"></span></th>
+  <th class="where">Where</th>
+</tr></thead><tbody id="rows"></tbody></table>
+</main><script>
+let all=[],onlyAttention=true,sortKey='attention',sortDir=1;
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+const rank={red:0,amber:1,green:2};
+const value={
+  attention:k=>(k.attention?rank[k.attention.level]:3)*100000-(k.age??99999),
+  name:k=>k.name.toLowerCase(),app:k=>k.app.toLowerCase()+' '+k.name.toLowerCase(),
+  status:k=>rank[k.status]*100000-(k.age??99999),uses:k=>-k.uses,last_use:k=>k.last_use?-Date.parse(k.last_use):0
+};
+function cmp(a,b){const x=value[sortKey](a),y=value[sortKey](b);return (x<y?-1:x>y?1:a.name.localeCompare(b.name))*sortDir}
+function render(){
+  const q=document.querySelector('#search').value.toLowerCase(),body=document.querySelector('#rows');body.textContent='';
+  const rows=all.filter(k=>(!onlyAttention||k.attention)&&[k.name,k.app,...k.vercel.map(v=>v.project),...k.local].join(' ').toLowerCase().includes(q)).sort(cmp);
+  rows.forEach(k=>{
+    const tr=el('tr',k.attention?k.attention.level:'');
+    const need=el('td');need.append(k.attention?el('span','pill '+k.attention.level,k.attention.reason):el('span','muted','—'));tr.append(need);
+    const name=el('td');name.append(el('span','name',k.name));if(k.note)name.append(el('span','note',k.note));tr.append(name);
+    tr.append(el('td','',k.app));
+    const rot=el('td');rot.append(el('span','pill '+(k.age===null?'none':k.status),(k.age===null?'no date':k.age+' days')+' · every '+k.rotate_every_days));if(!k.in_vault)rot.append(el('span','note','not in vault yet'));tr.append(rot);
+    tr.append(el('td','num',String(k.uses)));
+    tr.append(el('td','muted hide-sm',k.last_use?new Date(k.last_use).toLocaleDateString(undefined,{day:'numeric',month:'short'})+' · '+(k.last_project||'?'):'—'));
+    const where=el('td','where');
+    k.vercel.forEach(v=>where.append(el('span','chip',v.project+' · '+v.targets.map(t=>({development:'dev',production:'prod'})[t]||t).join(', '))));
+    k.local.forEach(p=>where.append(el('span','chip',p)));
+    if(k.keychain_legacy)where.append(el('span','chip','Keychain · '+k.keychain_legacy.service));
+    tr.append(where);body.append(tr)});
+  if(!rows.length){const tr=el('tr'),td=el('td','empty',onlyAttention&&!q?'Nothing needs attention.':'No keys match.');td.colSpan=7;tr.append(td);body.append(tr)}
+  document.querySelectorAll('th.sort').forEach(th=>th.querySelector('.arrow').textContent=th.dataset.k===sortKey?(sortDir>0?'↓':'↑'):'');
+}
+function summary(){
+  const vault=all.filter(k=>k.in_vault).length,red=all.filter(k=>k.attention&&k.attention.level==='red'),amber=all.filter(k=>k.attention&&k.attention.level==='amber');
+  document.querySelector('#summary').textContent=all.length+' keys · '+vault+' in vault';
+  const box=document.querySelector('#attention');box.textContent='';
+  if(!red.length&&!amber.length){box.append(el('span','muted','Nothing needs attention.'));return}
+  box.append(el('b','','Needs attention'));
+  if(red.length)box.append(el('span','pill red',red.length+' now'));
+  if(amber.length)box.append(el('span','pill amber',amber.length+' soon'));
+  const reasons={};[...red,...amber].forEach(k=>reasons[k.attention.reason]=(reasons[k.attention.reason]||0)+1);
+  box.append(el('span','muted',Object.entries(reasons).sort((a,b)=>b[1]-a[1]).map(([r,n])=>n+' × '+r.toLowerCase()).join(' · ')));
+}
+document.querySelectorAll('th.sort').forEach(th=>th.addEventListener('click',()=>{if(sortKey===th.dataset.k)sortDir=-sortDir;else{sortKey=th.dataset.k;sortDir=1}render()}));
+document.querySelector('#f-att').addEventListener('click',()=>{onlyAttention=true;document.querySelector('#f-att').className='on';document.querySelector('#f-all').className='';render()});
+document.querySelector('#f-all').addEventListener('click',()=>{onlyAttention=false;document.querySelector('#f-all').className='on';document.querySelector('#f-att').className='';render()});
+document.querySelector('#search').addEventListener('input',render);
+
+const guide=document.querySelector('#guide'),kname=document.querySelector('#k-name');
+function cmds(){const n=(kname.value.trim()||'NAME').replace(/[^A-Za-z0-9_.:-]/g,'');document.querySelector('#c-set').textContent='keys set '+n+' --from-clipboard';document.querySelector('#c-push').textContent='keys push '+n}
+kname.addEventListener('input',cmds);cmds();
+document.querySelector('#help').addEventListener('click',()=>guide.showModal());
+document.querySelector('#close').addEventListener('click',()=>guide.close());
+guide.addEventListener('click',e=>{if(e.target===guide)guide.close()});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})}));
+document.querySelector('#rows').addEventListener('click',e=>{const n=e.target.closest('.name');if(n){kname.value=n.textContent;cmds();guide.showModal()}});
+fetch('/api/keys').then(r=>r.json()).then(data=>{all=data.keys;summary();render()});
+</script></body></html>

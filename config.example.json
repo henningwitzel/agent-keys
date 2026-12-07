@@ -1,0 +1,10 @@
+{
+  "keychain_service": "keys-vault",
+  "dev_root": "~/Development",
+  "apps": {"my-web-app": "My App"},
+  "app_prefixes": [["my-app-", "My App"]],
+  "live_apps": ["My App"],
+  "legacy_keychain": [["posthog-*", "PostHog"]],
+  "launch_agent_label": "local.keys.serve",
+  "port": 7777
+}
